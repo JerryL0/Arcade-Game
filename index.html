@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcade Quest: Kombat Tasks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#app" aria-label="Arcade Quest home">
+      <span class="brand-mark">AQ</span>
+      <span>Arcade Quest</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#missions">Missions</a>
+      <a href="#chores">Chores</a>
+      <a href="#arcade">Arcade</a>
+      <a href="#rewards">Rewards</a>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Insert focus. Finish missions. Unlock the fight.</p>
+        <h1 id="hero-title">Kombat Tasks</h1>
+        <p class="hero-text">
+          A retro arcade command center where progress happens inside the fight.
+          Pick a short challenge, beat it in the arena, and unlock another cabinet.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#missions">Start Game</a>
+          <a class="button ghost" href="#arcade">View Unlocks</a>
+        </div>
+      </div>
+
+      <div class="cabinet" aria-label="Arcade cabinet status">
+        <div class="cabinet-top">READY PLAYER</div>
+        <div class="cabinet-screen">
+          <div class="arena">
+            <div class="fighter fighter-left"></div>
+            <div class="fighter fighter-right"></div>
+            <div class="spark spark-one"></div>
+            <div class="spark spark-two"></div>
+          </div>
+          <p id="screen-status">Complete 1 mission to power the cabinet.</p>
+        </div>
+        <div class="controls" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="status-band" aria-label="Player progress">
+      <div>
+        <span class="stat-label">Rank</span>
+        <strong id="rank-name">Rookie</strong>
+      </div>
+      <div>
+        <span class="stat-label">Tokens</span>
+        <strong><span id="token-count">0</span> / 4</strong>
+      </div>
+      <div>
+        <span class="stat-label">Arcade Power</span>
+        <strong><span id="power-percent">0</span>%</strong>
+      </div>
+      <div>
+        <span class="stat-label">Chores</span>
+        <strong><span id="chore-count">0</span> / <span id="chore-total">0</span></strong>
+      </div>
+    </section>
+
+    <section class="chores-section" id="chores" aria-labelledby="chores-title">
+      <div class="section-heading">
+        <p class="eyebrow">Real-world quests</p>
+        <h2 id="chores-title">Tasks & Chores</h2>
+      </div>
+      <p class="section-note">
+        Track the real stuff outside the arena. Clear chores for focus points,
+        then jump back into the game.
+      </p>
+      <form id="chore-form" class="task-form">
+        <label for="chore-input">Add a task or chore</label>
+        <div class="input-row">
+          <input id="chore-input" name="chore" type="text" maxlength="48" placeholder="Example: Take out trash">
+          <button class="icon-button" type="submit" aria-label="Add chore">+</button>
+        </div>
+      </form>
+      <ul id="chore-list" class="chore-list" aria-live="polite"></ul>
+    </section>
+
+    <section class="layout" id="missions">
+      <div class="panel mission-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Today only</p>
+          <h2>Mission Board</h2>
+        </div>
+        <p class="section-note">
+          Four focused rounds. Choose one, play it, and earn the reward by clearing
+          the objective in the arena.
+        </p>
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      </div>
+
+      <aside class="panel directive-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Current round</p>
+          <h2 id="next-task-title">Choose your first mission</h2>
+        </div>
+        <p id="next-task-copy">
+          Enter a challenge, then beat the in-game objective to earn a token.
+        </p>
+        <div class="meter" aria-label="Completion progress">
+          <span id="meter-fill"></span>
+        </div>
+        <button id="start-round-button" class="button primary" type="button">Enter Arena</button>
+        <button id="reset-button" class="button danger" type="button">Reset Run</button>
+      </aside>
+    </section>
+
+    <section class="game-section" aria-labelledby="arena-title">
+      <div class="section-heading">
+        <p class="eyebrow">Playable challenge</p>
+        <h2 id="arena-title">Kombat Arena</h2>
+      </div>
+      <div class="game-hud" aria-live="polite">
+        <span id="round-name">Select a round</span>
+        <span id="round-objective">Objective waiting</span>
+        <span id="round-progress">0 / 0</span>
+      </div>
+      <div id="game-stage" class="game-stage" tabindex="0" aria-label="Playable arcade arena">
+        <div class="stage-message" id="stage-message">Pick a challenge, then press Enter Arena.</div>
+        <div id="player" class="player-sprite" aria-hidden="true"></div>
+        <div id="enemy" class="enemy-sprite" aria-hidden="true"></div>
+        <div id="boss-health" class="boss-health" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="control-deck" aria-label="Game controls">
+        <button type="button" data-control="left">Left</button>
+        <button type="button" data-control="right">Right</button>
+        <button type="button" data-control="jump">Jump</button>
+        <button type="button" data-control="strike">Strike</button>
+        <button type="button" data-control="block">Block</button>
+      </div>
+    </section>
+
+    <section class="arcade-section" id="arcade" aria-labelledby="arcade-title">
+      <div class="section-heading">
+        <p class="eyebrow">Prize floor</p>
+        <h2 id="arcade-title">Unlockable Cabinets</h2>
+      </div>
+      <div id="cabinet-grid" class="cabinet-grid"></div>
+    </section>
+
+    <section class="rewards" id="rewards" aria-labelledby="rewards-title">
+      <div class="section-heading">
+        <p class="eyebrow">Finishers</p>
+        <h2 id="rewards-title">Reward Streak</h2>
+      </div>
+      <div class="reward-track" aria-label="Reward milestones">
+        <span data-step="1">1 token</span>
+        <span data-step="2">2 tokens</span>
+        <span data-step="3">3 tokens</span>
+        <span data-step="4">Boss clear</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
